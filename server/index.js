@@ -14,9 +14,9 @@ app.use(express.json());
 connectDB();
 
 // auth routes
-app.use("/api/auth", authRoutes);
+app.use("/users", userRoutes); //create user route
 
-app.use("/users", userRoutes);
+app.use("/api/auth", authRoutes); //login route
 
 // course route
 app.use("/courses", require("./routes/courses"));

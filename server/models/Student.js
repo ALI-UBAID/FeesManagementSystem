@@ -14,7 +14,7 @@ const studentSchema = new mongoose.Schema(
       trim: true,
     },
     guardianName: {
-      type: String,
+      type: String, 
       required: true,
       trim: true,
     },
