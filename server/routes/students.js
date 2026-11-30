@@ -73,6 +73,29 @@ const getStudents = async (req, res) => {
   }
 };
 
+const getStudentById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!id || typeof id !== "string" || !id.trim()) {
+      return res.status(400).json({ message: "Invalid student ID" });
+    }
+    const student = await Student.findById(id);
+    if (!student) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+    return res
+      .status(200)
+      .json({ message: "Student fetched successfully", student });
+  } catch (err) {
+    if (err.name === "CastError") {
+      return res.status(400).json({ message: "Invalid student ID" });
+    }
+    console.error(err);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+
+router.get("/:id", verifyToken, requireRole("admin", "staff"), getStudentById);
 router.post("/", verifyToken, requireRole("admin", "staff"), createStudent);
 router.get("/", verifyToken, requireRole("admin", "staff"), getStudents);
 
